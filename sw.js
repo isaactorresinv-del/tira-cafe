@@ -1,5 +1,5 @@
 // Tira Café sin internet: guarda todo el juego en el iPad la primera vez que se abre.
-const C='tira-cafe-v2',TODO=['./', 'index.html', 'manifest.webmanifest', 'icono-180.png', 'icono-192.png', 'icono-512.png', 'icono-mask.png', 'fuentes.css', 'cabin-sketch-700.woff2', 'caveat-700.woff2', 'caveat-brush-400.woff2', 'grandstander-600.woff2', 'grandstander-800.woff2', 'mali-500.woff2', 'mali-700.woff2', 'sacramento-400.woff2', 'sansita-swashed-700.woff2', 'sansita-swashed-800.woff2'];
+const C='tira-cafe-620987cc',TODO=["./", "cabin-sketch-700.woff2", "caveat-700.woff2", "caveat-brush-400.woff2", "fuentes.css", "grandstander-600.woff2", "grandstander-800.woff2", "icono-180.png", "icono-192.png", "icono-512.png", "icono-mask.png", "index.html", "mali-500.woff2", "mali-700.woff2", "manifest.webmanifest", "sacramento-400.woff2", "sansita-swashed-700.woff2", "sansita-swashed-800.woff2"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(TODO)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!=C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET'||new URL(r.url).origin!=location.origin)return;
